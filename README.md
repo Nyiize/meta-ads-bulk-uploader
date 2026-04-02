@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meta Ads Bulk Uploader
 
-## Getting Started
+Upload dozens of Facebook/Instagram ads in minutes instead of hours.
 
-First, run the development server:
+Free tool — no subscriptions, no limits. Run it yourself.
+
+## Features
+
+- **Drag & drop** images and videos, upload in bulk
+- **Text variations** — up to 5 primary texts, headlines, descriptions per batch
+- **Auto-rotation** — Meta automatically tests your text combinations
+- **Create ad sets** on the fly by copying settings from existing ones
+- **WebP auto-conversion** — WebP/BMP/TIFF files converted to JPEG automatically
+- **Upload history** — track all your batches with status and error details
+- **Dark theme** — easy on the eyes during late-night campaign builds
+
+## Quick Start
+
+### Option A: Replit (Easiest)
+
+1. Import this repo into [Replit](https://replit.com)
+2. Replit auto-provisions a PostgreSQL database
+3. Run `npm run db:push` in the shell to create tables
+4. Hit **Run** — the app starts on port 3000
+
+### Option B: Local Setup
 
 ```bash
+git clone <this-repo>
+cd meta-ads-bulk-uploader
+npm install
+
+# Set up PostgreSQL and add your connection string
+cp .env.example .env
+# Edit .env with your DATABASE_URL
+
+# Create database tables
+npm run db:push
+
+# Run in dev mode
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Before You Start
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> **Your Meta app MUST be published (Live mode).** Development mode cannot create ads. This is the #1 gotcha.
 
-## Learn More
+See [META-APP-SETUP.md](./META-APP-SETUP.md) for the full setup guide.
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Next.js** (App Router) + TypeScript
+- **Tailwind CSS** — dark zinc theme
+- **Drizzle ORM** + PostgreSQL
+- **Meta Marketing API v22.0**
+- **Sharp** — image format conversion
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How It Works
 
-## Deploy on Vercel
+1. **Settings** — paste your Meta access token, select ad account + page
+2. **Upload** — drag & drop creatives, add copy variations, pick CTA
+3. **Launch** — select campaign + ad set, hit launch
+4. Each creative becomes its own ad with your text variations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Support
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Join [Scale AI on Skool](https://www.skool.com/scale-ai) for help and community support.
